@@ -5,8 +5,8 @@ import { createServer, defineConfig, type Plugin } from "vite"
 const resolve = { alias: { "@": path.resolve(__dirname, "./src") } }
 // drawings are reused through <use href>, which doesn't work with inlined files
 const build = { assetsInlineLimit: 0 }
-// the folder GitHub Pages serves this repository from; change to "/" if the site moves to its own domain
-const home = "/Ajl_portfolio/"
+// Vercel serves the site from the top of its address, GitHub Pages from a folder named after the repository
+const home = process.env.VERCEL ? "/" : "/Ajl_portfolio/"
 
 /** Writes the finished page into index.html when building, so visitors see it before the script has loaded. */
 function prerender(): Plugin {
