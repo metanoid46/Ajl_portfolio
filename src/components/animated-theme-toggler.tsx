@@ -1,20 +1,12 @@
-"use client";
-
-import { useState, useEffect, useRef, useId } from "react";
-import { motion } from "motion/react";
+import { useId, useRef } from "react";
+import { flushSync } from "react-dom";
+import { useTheme } from "@/components/theme-provider";
+import "./animated-theme-toggler.css";
 
 /**
- * Animated Theme Toggler — sun↔moon morph.
- *
- * Sun rays shrink and rotate away.
- * Center circle swells into a moon body.
- * A mask carves the crescent. Spring physics throughout.
- * A soft switch-click sounds on toggle.
- *
- * No shadcn. No lucide. Just motion/react.
+ * Sun/moon theme toggle. The morph is pure CSS driven by the `.dark` class,
+ * so it stays in step with the theme however it was changed.
  */
-
-/* ── Types ── */
 
 export interface AnimatedThemeTogglerProps {
   sound?: boolean;
@@ -51,7 +43,7 @@ function ensureBuf(ac: AudioContext): AudioBuffer {
   return buf;
 }
 
-function tick(last: React.MutableRefObject<number>) {
+function tick(last: { current: number }) {
   const now = performance.now();
   if (now - last.current < 80) return;
   last.current = now;
@@ -72,120 +64,46 @@ function tick(last: React.MutableRefObject<number>) {
 
 /* ── Component ── */
 
-export function AnimatedThemeToggler({
-  sound = true,
-}: AnimatedThemeTogglerProps) {
-  const rawId = useId();
-  const maskId = `att${rawId.replace(/:/g, "")}`;
-  const lastSnd = useRef(0);
-  const isFirst = useRef(true);
-  const [isDark, setIsDark] = useState(false);
+const RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-    requestAnimationFrame(() => {
-      isFirst.current = false;
-    });
-  }, []);
+export function AnimatedThemeToggler({
+  sound = false,
+}: AnimatedThemeTogglerProps) {
+  const maskId = useId();
+  const lastSound = useRef(0);
+  const { resolvedTheme, setTheme } = useTheme();
+  const next = resolvedTheme === "dark" ? "light" : "dark";
 
   const toggle = () => {
-    const dark = document.documentElement.classList.toggle("dark");
-    setIsDark(dark);
-    if (sound) tick(lastSnd);
+    const change = () => flushSync(() => setTheme(next));
+    // The new colours rise over the page like the ink in the headings (see "tide-over" in index.css)
+    if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) change();
+    else document.startViewTransition(change);
+    if (sound) tick(lastSound);
   };
 
-  const spring = isFirst.current
-    ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 380, damping: 30 };
-
   return (
-    <>
-      <style>{`
-       .mix-blend-screen { mix-blend-mode: screen }
-        .att-btn{--at-ink:rgba(0,0,0,0.82)}
-        .dark .att-btn,[data-theme="dark"] .att-btn{--at-ink:rgba(255,255,255,0.82)}
-      `}</style>
-      <motion.button
-        className="att-btn"
-        onClick={toggle}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.86 }}
-        transition={{ type: "spring", stiffness: 400, damping: 25 }}
-        style={{
-          background: "none",
-          border: "none",
-          cursor: "pointer",
-          padding: 6,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "var(--at-ink)",
-          borderRadius: 8,
-          outline: "none",
-          WebkitTapHighlightColor: "transparent",
-        }}
-        aria-label="Toggle theme"
-      >
-        <motion.svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          initial={false}
-          animate={{ rotate: isDark ? 270 : 0 }}
-          transition={spring}
-          style={{ overflow: "visible" }}
-        >
-          {/* Mask carves the crescent from the center circle */}
-          <mask id={maskId}>
-            <rect x="0" y="0" width="100%" height="100%" fill="white" />
-            <motion.circle
-              initial={false}
-              animate={{ cx: isDark ? 17 : 33, cy: isDark ? 8 : 0 }}
-              transition={spring}
-              r="9"
-              fill="black"
-            />
-          </mask>
-
-          {/* Center body — small sun circle or large crescent moon */}
-          <motion.circle
-            cx="12"
-            cy="12"
-            fill="currentColor"
-            stroke="none"
-            mask={`url(#${maskId})`}
-            initial={false}
-            animate={{ r: isDark ? 9 : 5 }}
-            transition={spring}
-          />
-
-          {/* Rays — shrink and rotate when dark */}
-          <motion.g
-            initial={false}
-            animate={{
-              opacity: isDark ? 0 : 1,
-              scale: isDark ? 0 : 1,
-              rotate: isDark ? -30 : 0,
-            }}
-            transition={spring}
-            style={{ transformOrigin: "12px 12px" }}
-          >
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="5.64" y1="5.64" x2="4.22" y2="4.22" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            <line x1="5.64" y1="18.36" x2="4.22" y2="19.78" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-          </motion.g>
-        </motion.svg>
-      </motion.button>
-    </>
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={toggle}
+      aria-label="Switch between light and dark"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" />
+          <circle className="theme-toggle-bite" cx="17" cy="8" r="9" fill="black" />
+        </mask>
+        <g mask={`url(#${maskId})`}>
+          <circle className="theme-toggle-body" cx="12" cy="12" r="9" fill="currentColor" />
+        </g>
+        <g className="theme-toggle-rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          {RAY_ANGLES.map((angle) => (
+            <line key={angle} x1="12" y1="1" x2="12" y2="3" transform={`rotate(${angle} 12 12)`} />
+          ))}
+        </g>
+      </svg>
+    </button>
   );
 }
 

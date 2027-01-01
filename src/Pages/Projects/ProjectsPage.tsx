@@ -1,36 +1,63 @@
-import { motion } from 'framer-motion'
-import { ProjectsCarousel } from '@/components/projects-carousel'
+import { Fragment, useState } from "react"
+import ideas from "@/assets/doodle-ideas.svg"
+import data from "./ProjectsContent.json"
 
-function ProjectsPage() {
+/** Keeps each result in one piece, so "60% less processing time, 80% more reliable" breaks at the comma. */
+const Impact = ({ text }: { text: string }) => (
+  <p className="impact">
+    {text.split(/(?<=,) /).map((result) => (
+      <Fragment key={result}>
+        <span>{result}</span>{" "}
+      </Fragment>
+    ))}
+  </p>
+)
+
+/** Turns over like the card on the cover: the result in front, the story behind it on the back. */
+function Tile({ project }: { project: (typeof data.projects)[number] }) {
+  const [turned, setTurned] = useState(false)
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto space-y-8 md:space-y-12 py-6 md:py-8">
-        {/* Title */}
-        <motion.div
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-12 md:mb-16"
-        >
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-boska text-foreground mb-2">
-            Projects
-          </h1>
-          <div className="h-1 w-16 bg-primary rounded-full"></div>
-        </motion.div>
-
-   
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <ProjectsCarousel />
-        </motion.div>
+    <article className="tile">
+      <div className={turned ? "tile-inner turned" : "tile-inner"}>
+        <div className="tile-face" inert={turned}>
+          <header>
+            <h3>{project.title}</h3>
+            <time>{project.date}</time>
+            <p>{project.subtitle}</p>
+          </header>
+          <Impact text={project.impact} />
+          <p>{project.description}</p>
+          <p className="tile-tech">{project.tech.join(", ")}</p>
+        </div>
+        <div className="tile-face tile-back" inert={!turned}>
+          <dl>
+            <dt>The problem</dt>
+            <dd>{project.problem}</dd>
+            <dt>What I built</dt>
+            <dd>{project.built}</dd>
+          </dl>
+          <svg viewBox="0 0 440 300" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+            <use href={`${ideas}#art`} />
+          </svg>
+        </div>
       </div>
-    </div>
+      <button type="button" className="tile-turn" onClick={() => setTurned(!turned)}>
+        <span>{turned ? "Back" : "How I built it"}</span>
+        <span className="sr-only">: {project.title}</span>
+      </button>
+    </article>
   )
 }
 
-export default ProjectsPage
+export default function ProjectsPage() {
+  return (
+    <section id="projects" className="sheet" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div className="bento">
+        {data.projects.map((project) => (
+          <Tile key={project.id} project={project} />
+        ))}
+      </div>
+    </section>
+  )
+}

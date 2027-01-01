@@ -1,380 +1,428 @@
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "League Gothic";
+  src: url("./assets/fonts/LeagueGothic-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+/* Shown until League Gothic arrives: a system font squeezed to the same width, so nothing jumps or spills over */
+@font-face {
+  font-family: "League Gothic Stand-in";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue");
+  size-adjust: 55%;
+  ascent-override: 170%;
+  descent-override: 45%;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("./assets/fonts/Switzer-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Beige and burgundy lead; earthy black, blue and white are accents. */
 :root {
-    /* Base: Enhanced Warm Honey Beige & Creamy Soft White */
-    --background: oklch(89.486% 0.09189 79.52); /* Warmer, richer golden-beige canvas */
-    --foreground: oklch(0.20 0.03 25); /* Warm off-black for text */
+  --beige: #ead8b9;
+  --burgundy: #5b1127;
+  --black: #211a17;
+  --blue: #3d5a73;
+  --white: #faf5ec;
 
-    /* Soft Warm White for cards to create a layered look */
-    --card: oklch(0.97 0.03 82);       /* Rich, warm cream */
-    --card-foreground: oklch(0.20 0.03 25);
-    --popover: oklch(0.97 0.03 82);
-    --popover-foreground: oklch(0.20 0.03 25);
+  --background: var(--beige);
+  --foreground: var(--black);
+  --heading: var(--burgundy);
+  --vine-tip: var(--burgundy);
+  --ink: var(--heading); /* doodles always match the headings */
+  --card: var(--white);
+  --card-foreground: var(--black);
+  --popover: var(--white);
+  --popover-foreground: var(--black);
+  --primary: var(--burgundy);
+  --primary-foreground: var(--white);
+  --secondary: var(--blue);
+  --secondary-foreground: var(--white);
+  --muted: #dfcaa6;
+  --muted-foreground: #5a4a40;
+  --accent: var(--black);
+  --accent-foreground: var(--white);
+  --destructive: #a3202c;
+  --destructive-foreground: var(--white);
+  --border: #cbb48c;
+  --input: #cbb48c;
+  --ring: var(--burgundy);
+  --radius: 0.625rem;
 
-    /* Primary: Burgundy (#5B1127) */
-    --primary: oklch(0.32 0.04 145); 
-    --primary-foreground: oklch(0.97 0.03 82);
-
-    /* Secondary: Muted Blue (#5D7B93) */
-    --secondary: oklch(0.52 0.06 245);
-    --secondary-foreground: oklch(0.97 0.03 82);
-
-    /* Muted & Accents: Deep Forest (#2F3A2D) and warmer mid-tones */
-    --muted: oklch(0.92 0.05 80);
-    --muted-foreground: oklch(0.38 0.04 60);
-    --accent: oklch(0.32 0.04 145);    /* Deep Forest */
-    --accent-foreground: oklch(0.97 0.03 82);
-
-    /* Status & Borders */
-    --destructive: oklch(0.55 0.20 25);
-    --border: oklch(0.78 0.08 78);    /* Warm border line */
-    --input: oklch(0.78 0.08 78);
-    --ring: oklch(0.28 0.11 15);
-
-    /* Chart Palette */
-    --chart-1: oklch(0.28 0.11 15);  /* Burgundy */
-    --chart-2: oklch(0.52 0.06 245); /* Muted Blue */
-    --chart-3: oklch(0.32 0.04 145); /* Deep Forest */
-    --chart-4: oklch(0.78 0.11 78);  /* Rich Warm Beige */
-    --chart-5: oklch(0.45 0.08 15);  /* Muted Wine */
-
-    --radius: 0.625rem;
+  --gutter: clamp(0.75rem, 2.5vw, 2.25rem);
+  --bar: 4.5rem;
+  /* No straight lines: rules and borders are small pen waves, used as masks and filled with the text colour */
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M-3 3Q0 0 3 3T9 3T15 3'/%3E%3C/svg%3E");
+  /* the surface of the ink: rises through each heading, and over the page when the theme changes */
+  --tide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='900' viewBox='0 0 160 900'%3E%3Cpath d='M0 20Q40 -12 80 20T160 20V900H0Z'/%3E%3C/svg%3E");
+  --crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' viewBox='0 0 160 40'%3E%3Cpath d='M0 20Q40 -12 80 20T160 20V40H0Z'/%3E%3C/svg%3E");
+  color-scheme: light;
 }
-
-.light {
-    --background: oklch(89.486% 0.09189 79.52);
-    --foreground: oklch(0.20 0.03 25);
-    --card: oklch(0.97 0.03 82);
-    --card-foreground: oklch(0.20 0.03 25);
-    --popover: oklch(0.97 0.03 82);
-    --popover-foreground: oklch(0.20 0.03 25);
-    --primary: oklch(0.32 0.04 145);
-    --primary-foreground: oklch(0.97 0.03 82);
-    --secondary: oklch(0.52 0.06 245);
-    --secondary-foreground: oklch(0.97 0.03 82);
-    --muted: oklch(0.92 0.05 80);
-    --muted-foreground: oklch(0.38 0.04 60);
-    --accent: oklch(0.32 0.04 145);
-    --accent-foreground: oklch(0.97 0.03 82);
-    --destructive: oklch(0.55 0.20 25);
-    --border: oklch(0.78 0.08 78);
-    --input: oklch(0.78 0.08 78);
-    --ring: oklch(0.28 0.11 15);
-}
-
 .dark {
-    /* Background: Deep Forest/Charcoal Mix */
-    --background: oklch(0.18 0.03 145);
-    --foreground: oklch(0.94 0.04 80); /* Warm beige text for readability on dark */
+  --burgundy: #6a162f; /* the same hue, lifted just enough to show on black */
+  --blue: #45657f;
 
-    --card: oklch(0.22 0.04 145);
-    --card-foreground: oklch(0.94 0.04 80);
-
-    --primary: oklch(0.42 0.14 15);
-    --primary-foreground: oklch(0.97 0.03 82);
-
-    --secondary: oklch(0.35 0.06 245);
-    --secondary-foreground: oklch(0.94 0.04 80);
-
-    --muted: oklch(0.25 0.03 145);
-    --muted-foreground: oklch(0.72 0.04 80);
-
-    --accent: oklch(0.88 0.11 78);   /* Warm Beige pops out beautifully in dark mode */
-    --accent-foreground: oklch(0.20 0.03 25);
-
-    --border: oklch(0.30 0.04 145 / 30%);
-    --input: oklch(0.30 0.04 145 / 30%);
-    --ring: oklch(0.42 0.14 15);
+  --background: #1a1412;
+  --foreground: #f3e8d3;
+  --heading: var(--beige);
+  --vine-tip: #a33c57; /* the vine brightens as it climbs, so it reads on black */
+  --card: #2d231f;
+  --card-foreground: #f3e8d3;
+  --popover: #2d231f;
+  --popover-foreground: #f3e8d3;
+  --muted: #2d231f;
+  --muted-foreground: #c4b299;
+  --accent: #3b2f29;
+  --border: #4a3b33;
+  --input: #4a3b33;
+  --ring: var(--beige);
+  color-scheme: dark;
 }
 
-@theme inline {
-    --font-sans: 'Noto Sans Variable', sans-serif;
-    --font-heading: 'Playfair Display Variable', serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
-  @keyframes moveBackground {
-  from {
-    background-position: 0% 0%;
-        }
-  to {
-    background-position: 0% -1000%;
-        }
-    }
-  @keyframes fade-spin {
-  0% {
-    opacity: 0.15;
-        }
-  100% {
-    opacity: 1;
-        }
-    }
-}
+/* How far the card on the cover is tilted (-1 to 1 each way) and how firmly it is held; registered so they can ease */
+@property --tilt-x { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --tilt-y { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --held { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 @layer base {
-  * {
-    border-color: oklch(var(--border));
-    outline-color: oklch(var(--ring) / 0.5);
-    @apply border-border;
-  }
-  #root {
-    color-scheme: light dark;
-    background-color: var(--background);
-  }
+  /* everything scales up together on very large monitors */
+  html { font-size: max(100%, 0.84vw); scroll-behavior: smooth; scroll-padding-top: var(--bar); scrollbar-color: var(--heading) var(--background); }
   body {
-    background-color: var(--background);
-    color: oklch(var(--foreground));
-    @apply bg-background text-foreground;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 1.0625rem/1.6 "Switzer", sans-serif;
   }
-  html {
-    background-color: var(--background);
+  h1, h2, h3 { font-family: "League Gothic", "League Gothic Stand-in", sans-serif; font-weight: 400; line-height: 0.95; }
+  h1, h2 { color: var(--heading); text-transform: uppercase; }
+  h2 { font-size: clamp(min(4.5rem, 22.5vw), 11vw, 10rem); line-height: 0.85; }
+  h3 { font-size: clamp(2.2rem, 3.2vw, 3rem); }
+  ::selection { background: var(--burgundy); color: var(--white); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+}
 
-    font-family: 'Noto Sans Variable', sans-serif;
-    @apply font-sans;
+@layer components {
+
+  .skip { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 30; padding: 0.7rem 1.1rem; background: var(--primary); color: var(--primary-foreground); font-weight: 600; transform: translateY(-5rem); }
+  .skip:focus { transform: none; }
+  #main { outline: none; }
+
+  /* Every section is a magazine page */
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+    background: var(--background);
   }
-  :root {
-        --background: oklch(1 0 0);
-        --foreground: oklch(0.147 0.004 49.3);
-        --card: oklch(1 0 0);
-        --card-foreground: oklch(0.147 0.004 49.3);
-        --popover: oklch(1 0 0);
-        --popover-foreground: oklch(0.147 0.004 49.3);
-        --primary: oklch(0.214 0.009 43.1);
-        --primary-foreground: oklch(0.986 0.002 67.8);
-        --secondary: oklch(0.96 0.002 17.2);
-        --secondary-foreground: oklch(0.214 0.009 43.1);
-        --muted: oklch(0.96 0.002 17.2);
-        --muted-foreground: oklch(0.547 0.021 43.1);
-        --accent: oklch(0.96 0.002 17.2);
-        --accent-foreground: oklch(0.214 0.009 43.1);
-        --destructive: oklch(0.577 0.245 27.325);
-        --border: oklch(0.922 0.005 34.3);
-        --input: oklch(0.922 0.005 34.3);
-        --ring: oklch(0.714 0.014 41.2);
-        --chart-1: oklch(0.868 0.007 39.5);
-        --chart-2: oklch(0.547 0.021 43.1);
-        --chart-3: oklch(0.438 0.017 39.3);
-        --chart-4: oklch(0.367 0.016 35.7);
-        --chart-5: oklch(0.268 0.011 36.5);
-        --radius: 0.625rem;
-        --sidebar: oklch(0.986 0.002 67.8);
-        --sidebar-foreground: oklch(0.147 0.004 49.3);
-        --sidebar-primary: oklch(0.214 0.009 43.1);
-        --sidebar-primary-foreground: oklch(0.986 0.002 67.8);
-        --sidebar-accent: oklch(0.96 0.002 17.2);
-        --sidebar-accent-foreground: oklch(0.214 0.009 43.1);
-        --sidebar-border: oklch(0.922 0.005 34.3);
-        --sidebar-ring: oklch(0.714 0.014 41.2);
-        --context-card-border: hsla(0, 0%, 92%, 1);
-        --ds-blue-100: oklch(97.32% 0.0141 251.56);
-        --ds-blue-900: oklch(53.18% 0.2399 256.9900584162342);
-        --ds-red-100: oklch(96.5% 0.0223 13.09);
-        --ds-red-900: oklch(54.99% 0.232 25.29);
-        --ds-amber-100: oklch(97.48% 0.0331 85.79);
-        --ds-amber-900: oklch(52.79% 0.1496 54.65);
-        --ds-gray-100: hsla(0, 0%, 95%, 1);
-        --ds-gray-1000: hsla(0, 0%, 9%, 1);
-        --ds-gray-alpha-400: hsla(0, 0%, 0%, 0.08);
-        --ds-background-100: hsla(0, 0%, 100%, 1);
-        --ds-red-800: oklch(58.19% 0.2482 25.15);
-        --ds-blue-700: oklch(57.61% 0.2508 258.23);
-        --ds-amber-800: oklch(77.21% 0.1991 64.28);
-        --ds-amber-850: hsl(33, 96%, 42%);
-        --ds-gray-400: hsla(0, 0%, 92%, 1);
-        --ds-gray-700: hsla(0, 0%, 56%, 1);
-        --ds-gray-1000-h: hsl(0, 0%, 22%);
-        --ds-gray-alpha-200: hsla(0, 0%, 0%, 0.08);
-        --ds-focus-color: var(--ds-blue-700);
-        --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
-        --ds-shadow-border: 0 0 0 1px rgba(0, 0, 0, 0.08);
-        --ds-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.04);
-        --ds-shadow-border-small: var(--ds-shadow-border), var(--ds-shadow-small);
+  .sheet > * { width: 100%; }
+
+  /* Acanthus frieze framing the back cover: one scroll, repeated and tinted */
+  .back-cover::before,
+  .back-cover::after {
+    content: "";
+    flex: none;
+    display: block;
+    height: clamp(2.75rem, 4.5vw, 4rem);
+    background: currentColor;
+    -webkit-mask: url("./assets/acanthus.svg") left center / auto 100% round;
+    mask: url("./assets/acanthus.svg") left center / auto 100% round;
+  }
+
+  .cover { min-height: calc(100svh - var(--bar)); }
+  .back-cover { min-height: 62svh; }
+
+  /* Cover. Phones: the card tucks under the lettering with the drawings climbing its sides, then name and introduction side by side.
+     Wider screens: the card stands between the name and the introduction. */
+  .cover {
+    /* Upright screens: the whole cover fits one screen. Lettering, name and words take what they need,
+       then the card and the waves share the height that is left. */
+    --word: min(100vw - 2 * var(--gutter), 56svh);
+    --name: calc(var(--word) / 4.35); /* one line, exactly as wide as the lettering */
+    --text: clamp(0.875rem, min(4vw, 2.1svh), 1.7rem);
+    --free: calc(100svh - var(--bar) - 1.75rem - 0.5 * var(--word) - var(--lines) * var(--text));
+    --lines: 8.1; /* height of the introduction, in text sizes */
+    --card: max(7.5rem, min(60vw, (var(--free) - 10.5svh) / 1.47));
+    --shore: calc(var(--free) - 1.47 * var(--card));
+    --wave-unit: min(0.118vw, var(--shore) / 425);
+    --wave-left: max(var(--wave-unit), min(0.095vw, 0.048svh)); /* rises into the space under the role */
+    --card-top: calc(0.5rem + 0.24 * var(--word)); /* the lettering is 0.32 as tall as it is wide */
+    position: relative; display: grid; grid-template: auto auto auto 1fr / auto 1fr; gap: 0 clamp(1rem, 5vw, 2.25rem); align-items: start; overflow: clip;
+    padding: 0.5rem calc(50% - 0.5 * var(--word)) max(4rem, var(--shore)); color: var(--heading);
+  }
+  .cover-word { grid-area: 1 / 1 / 2 / -1; justify-self: center; display: block; width: var(--word); }
+  .cover .cover-portrait { z-index: 2; grid-area: 2 / 1 / 3 / -1; justify-self: center; pointer-events: none; width: var(--card); margin: calc(-0.08 * var(--word)) 0 calc(0.75rem + 0.07 * var(--card)); aspect-ratio: 5 / 7; transform: rotate(-2deg); }
+  .cover-side { z-index: 1; display: grid; }
+  .cover .cover-left { display: contents; }
+  .cover-left > * { z-index: 1; font: 400 var(--name)/0.92 "League Gothic", "League Gothic Stand-in", sans-serif; text-transform: uppercase; }
+  .cover-left h1 { grid-area: 3 / 1 / 4 / -1; white-space: nowrap; }
+  .cover-left .cover-role { grid-area: 4 / 1; width: 3.75em; margin-top: 0.42em; font-size: calc(0.42 * var(--name)); line-height: 1; }
+  .cover-right { grid-area: 4 / 2; margin-top: calc(0.19 * var(--name)); color: var(--foreground); font-size: var(--text); font-weight: 500; line-height: 1.33; text-wrap: balance; }
+  .cover-side { gap: 0.5rem; }
+  .cover-right > * { max-width: 21em; }
+  .cover-portrait { perspective: 75rem; }
+  /* held: it tilts up to 13 degrees towards the pointer (jack-card.tsx); let go, it settles back */
+  .card { display: block; width: 100%; height: 100%; pointer-events: auto; cursor: pointer; touch-action: pan-y; transform-style: preserve-3d; transform: rotateX(calc(var(--tilt-y) * var(--held) * -13deg)) rotateY(calc(var(--tilt-x) * var(--held) * 13deg)); transition: --held 900ms cubic-bezier(0.16, 1, 0.3, 1), --tilt-x 140ms ease-out, --tilt-y 140ms ease-out; }
+  .card.held { --held: 1; transition-duration: 350ms, 140ms, 140ms; }
+  .card:focus-visible { outline-offset: 6px; border-radius: 1rem; }
+  .card-inner { --turn: 0deg; position: relative; display: block; width: 100%; height: 100%; transform: rotateY(var(--turn)); transform-style: preserve-3d; transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .card[aria-pressed="true"] .card-inner { --turn: 180deg; }
+  .card-inner > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; backface-visibility: hidden; filter: drop-shadow(0 10px 14px rgb(33 26 23 / 0.35)); }
+  .card-back { --background: var(--burgundy); color: var(--beige); transform: rotateY(180deg); }
+  .card-paper { fill: #faf5ec; stroke: #211a17; stroke-width: 3; }
+  .card-panel { fill: var(--burgundy); }
+  .card-pip { fill: #faf5ec; stroke: var(--burgundy); stroke-width: 10; paint-order: stroke; }
+  .card-front img { display: block; width: 100%; height: 100%; }
+  /* light on gold leaf: a soft lamp that follows the tilt and narrow glints that slide the other way, only over the gold and blue */
+  .card-foil {
+    position: absolute; inset: 0; opacity: calc(0.002 + var(--held) * 0.95); mix-blend-mode: hard-light; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    background:
+      radial-gradient(circle at calc(50% + var(--tilt-x) * 45%) calc(50% + var(--tilt-y) * 45%), rgb(255 250 232 / 0.95), rgb(255 236 190 / 0.5) 24%, transparent 52%),
+      repeating-linear-gradient(112deg, transparent 0 7.5%, rgb(255 246 220 / 0.9) 10%, transparent 12.5% 20%) calc(50% + var(--tilt-x) * 60%) calc(50% + var(--tilt-y) * 40%) / 240% 240%;
+  }
+  .cover-doodles, .cover-doodles div { position: absolute; inset: 0; color: var(--ink); pointer-events: none; }
+  .cover-doodles svg { position: absolute; overflow: visible; }
+  .waves-left, .waves-right { bottom: 0.5rem; width: calc(440 * var(--wave-unit)); }
+  .waves-left { left: 0; width: calc(440 * var(--wave-left)); }
+  .waves-right { right: 0; }
+  /* simple drawings of the work itself: climbing both sides of the card on phones, around the waves on wider screens */
+  .role-doodle { --doodle: min(15vw, 0.36 * var(--card), 46vw - 0.5 * var(--card) - var(--gutter)); --side: calc(25% - 0.25 * var(--card) - 0.5 * var(--doodle)); width: var(--doodle); aspect-ratio: 1; }
+  .doodle-coffee { left: var(--side); top: calc(var(--card-top) + 0.98 * var(--card)); }
+  .doodle-network { left: var(--side); top: calc(var(--card-top) + 0.46 * var(--card)); }
+  .doodle-browser { right: var(--side); top: calc(var(--card-top) + 0.8 * var(--card)); }
+  .doodle-glass { right: var(--side); top: calc(var(--card-top) + 0.28 * var(--card)); }
+
+  .back-cover li::before { content: ""; position: absolute; inset: -3px 0 auto; height: 6px; background: currentColor; -webkit-mask: var(--wave) 0 0 / 12px 6px repeat-x; mask: var(--wave) 0 0 / 12px 6px repeat-x; }
+
+  /* Projects */
+  .bento { display: grid; gap: 1rem; margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+  .tile { --pad: clamp(1.5rem, 2.6vw, 2.5rem); position: relative; display: grid; perspective: 90rem; color: var(--primary-foreground); }
+  .tile-inner { --turn: 0deg; display: grid; transform: rotateY(var(--turn)); transform-style: preserve-3d; transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), scale 200ms; }
+  .tile:active .tile-inner { scale: 0.985; } /* gives a little under the finger */
+  .tile-inner.turned { --turn: 180deg; }
+  .tile-face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; padding: var(--pad); background: var(--primary); backface-visibility: hidden; }
+  .tile-back { transform: rotateY(180deg); overflow: hidden; }
+  .tile-back dt { font-weight: 600; }
+  .tile-back dd { max-width: 34ch; margin-bottom: 0.9rem; color: var(--beige); font: 400 clamp(1.5rem, 2.1vw, 2.1rem)/1.1 "League Gothic", "League Gothic Stand-in", sans-serif; text-wrap: pretty; }
+  .tile-back svg { --background: var(--primary); flex: 1 1 6rem; min-height: 6rem; width: calc(100% + var(--pad) - 6.5rem); margin: 0 0 calc(-0.8 * var(--pad)) calc(-1 * var(--pad)); overflow: visible; color: var(--beige); }
+  /* the whole box is the button; its label sits in the corner on both sides */
+  .tile-turn { position: absolute; inset: 0; z-index: 1; display: flex; align-items: end; justify-content: end; padding: var(--pad); font-weight: 600; cursor: pointer; }
+  .tile-turn:focus-visible { outline-color: var(--beige); outline-offset: -8px; }
+  .tile-turn > span:first-child { padding-bottom: 6px; background: var(--primary); line-height: 1.45; }
+  .tile-turn > span:first-child::after { content: ""; display: block; height: 6px; margin-bottom: -6px; background: currentColor; -webkit-mask: var(--wave) 0 0 / 12px 6px repeat-x; mask: var(--wave) 0 0 / 12px 6px repeat-x; }
+  @media (hover: hover) {
+    .tile-turn:hover > span:first-child::after { animation: wave-along 700ms linear infinite; }
+  }
+  .tile header { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1.25rem; }
+  .tile header p { grid-column: 1 / -1; font-weight: 600; }
+  .tile h3 { font-size: clamp(1.9rem, 2.3vw, 2.3rem); }
+  .tile-face > p { max-width: 62ch; text-wrap: pretty; }
+  .tile .impact { margin-top: auto; padding-top: 1.25rem; color: var(--beige); font: 400 clamp(2.45rem, 5.2vw, 5.4rem)/0.95 "League Gothic", "League Gothic Stand-in", sans-serif; text-wrap: balance; }
+  .tile .impact span { display: inline-block; }
+  .tile time { flex: none; font-size: 0.92rem; }
+  .tile .tile-tech { max-width: calc(100% - 7.5rem); padding-top: 0.6rem; font-size: 0.92rem; line-height: 1.45; }
+
+  /* Experience */
+  #experience { --foot: clamp(2.5rem, 5vw, 4rem); padding-bottom: var(--foot); }
+  .jobs { --vine: clamp(2.75rem, 7.5vw, 6.5rem); position: relative; isolation: isolate; display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(1.5rem, 4vw, 3rem); padding-left: calc(var(--vine) + clamp(0.9rem, 3vw, 3rem)); }
+  /* the back cover's acanthus, turned upright: it climbs out of that page beside the jobs */
+  .jobs::before { content: ""; position: absolute; top: 0; left: 0; width: var(--vine); height: calc(100% + var(--foot)); background: linear-gradient(to top, var(--primary), var(--vine-tip) 9rem); -webkit-mask: url("./assets/acanthus-vine.svg") center bottom / 100% auto repeat-y; mask: linear-gradient(transparent, #000 4rem), url("./assets/acanthus-vine.svg") center bottom / 100% auto repeat-y; mask-composite: intersect; }
+  .job { position: relative; display: grid; gap: 1.5rem; }
+  .job header p { margin-top: 0.3rem; font-size: 1.15rem; font-weight: 600; }
+  .job time { display: block; margin-bottom: 0.4rem; }
+  .job-summary { max-width: 46ch; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.45; text-wrap: pretty; }
+  .job-summary strong { color: var(--heading); font-weight: 700; white-space: nowrap; }
+
+  /* Back cover */
+  .back-cover { overflow-x: clip; justify-content: space-between; gap: 1.75rem; padding-block: 1.5rem; background: var(--primary); color: var(--primary-foreground); }
+  .back-cover h2 { color: inherit; font-size: min(23.4vw - 0.47 * var(--gutter), 58vh); line-height: 0.8; white-space: nowrap; }
+  .back-cover > * { margin-top: 0; }
+  .back-cover li { position: relative; display: flex; align-items: center; gap: clamp(0.75rem, 2vw, 1.5rem); }
+  .back-cover a { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; }
+  .back-cover a strong { transition: translate 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .back-cover a:hover strong { translate: 1rem; }
+  .back-cover a strong { font: 400 clamp(2rem, 3.4vw, 3.2rem)/1 "League Gothic", "League Gothic Stand-in", sans-serif; }
+
+  /* Widths are in em, so very large text gets the single-column layouts too */
+  /* upright tablets: smaller lettering and card, so the waves come into view */
+  @media (min-width: 37.5em) and (max-width: 56.1875em) and (orientation: portrait) {
+    .cover { --word: min(80vw, 56svh); --lines: 7.6; }
+  }
+  /* very narrow phones: the introduction needs two more lines */
+  @media (max-width: 21.875em) {
+    .cover { --lines: 10.8; }
+  }
+  @media (max-width: 56.1875em) and (orientation: portrait) {
+    html:root { --bar: 3.75rem; }
+  }
+  @media (min-width: 40em) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .job { grid-template-columns: 1fr 1.6fr; }
+  }
+  @media (min-width: 56.25em), (min-width: 33.75em) and (max-height: 600px) and (orientation: landscape) {
+    .cover { --name: min(5vw, 10vh); --wave-left: var(--wave-unit); --wave-unit: min(0.046vw, 0.087vh); --word: min(58vw, 105vh); grid-template: auto minmax(0, 1fr) / 1fr auto 1fr; gap: 0; padding: 0.5rem var(--gutter) 0; }
+    .role-doodle { top: auto; width: calc(118 * var(--wave-unit)); }
+    .doodle-coffee { left: calc(20 * var(--wave-unit)); bottom: calc(291 * var(--wave-unit)); }
+    .doodle-network { left: calc(462 * var(--wave-unit)); bottom: calc(20 * var(--wave-unit)); width: calc(170 * var(--wave-unit)); }
+    .doodle-browser { right: calc(560 * var(--wave-unit)); bottom: calc(16 * var(--wave-unit)); }
+    .doodle-glass { right: calc(436 * var(--wave-unit)); bottom: calc(88 * var(--wave-unit)); }
+    .cover .cover-side { display: grid; align-self: start; gap: min(1vw, 1.8vh); margin-top: 2.5vh; }
+    .cover-left { grid-area: 2 / 1; text-align: right; text-wrap: balance; }
+    .cover .cover-left > * { grid-area: auto; width: auto; justify-self: end; max-width: 3.9em; margin: 0; white-space: normal; }
+    .cover .cover-left .cover-role { max-width: 5em; font-size: calc(0.685 * var(--name)); line-height: 0.92; }
+    .cover-right { grid-area: 2 / 3; padding-top: 0.3em; font-size: clamp(max(15.2px, min(0.95rem, 1.45vw)), min(1.45vw, 2.6vh), 2rem); }
+    .cover-right > * { max-width: 13em; }
+    .cover-right > :last-child { max-width: 10.6em; } /* clear of the waves */
+    .cover .cover-portrait { grid-area: 2 / 2; align-self: start; width: auto; height: min(61vh, 42vw); margin: max(-12vh, -7vw) clamp(1.5rem, 3.4vw, 4rem) 0; }
+  }
+  @media (min-width: 56.25em) {
+    .back-cover { min-height: calc(100vh - var(--bar)); }
+    /* Bento: wide and narrow boxes swap sides on the next row; outer edges and gutters stay even */
+    .bento { grid-template-columns: repeat(12, 1fr); }
+    .tile { grid-column: span 7; }
+    .tile:nth-of-type(4n + 2), .tile:nth-of-type(4n + 3) { grid-column: span 5; }
+    .job { gap: 4rem; }
+    .job header { position: sticky; top: calc(var(--bar) + 1.5rem); align-self: start; }
+  }
+  /* Phones held sideways: the whole cover on one screen, drawings climbing beside the lettering, waves below the words */
+  @media (min-width: 33.75em) and (max-height: 600px) and (orientation: landscape) {
+    html:root { --bar: 3.25rem; }
+    h2 { font-size: min(4.5rem, 22svh); }
+    .cover { --name: clamp(1.9rem, 11svh, 4rem); --wave-unit: 0.07svh; --word: 82svh; padding-block: 0; }
+    .cover .cover-portrait { height: 60svh; margin: -9svh clamp(0.9rem, 2.5vw, 1.75rem) 0.75rem; }
+    .cover .cover-side { gap: 0.35rem; margin-top: 1svh; }
+    .cover-right { padding-top: 0.15em; font-size: clamp(0.85rem, 3.9svh, 1.3rem); line-height: 1.3; }
+    .cover-right > *, .cover-right > :last-child { max-width: 13.5em; }
+    .role-doodle { --doodle: 11.5svh; }
+    .role-doodle, .doodle-network { bottom: auto; width: var(--doodle); }
+    .doodle-coffee { left: var(--gutter); top: 15svh; }
+    .doodle-network { left: calc(var(--gutter) + 1.25 * var(--doodle)); top: 2svh; }
+    .doodle-browser { right: var(--gutter); top: 15svh; }
+    .doodle-glass { right: calc(var(--gutter) + 1.25 * var(--doodle)); top: 2svh; }
+    .back-cover h2 { font-size: min(22.5vw, 46svh); }
+    /* a whole row of projects fits between the bar and the bottom edge */
+    .tile { --pad: 1.15rem; }
+    .tile-face { gap: 0.5rem; font-size: 0.95rem; line-height: 1.4; }
+    .tile .impact { padding-top: 0.5rem; font-size: 2.1rem; }
+    .tile-back dd { margin-bottom: 0.5rem; font-size: 1.3rem; }
+    .tile-back svg { min-height: 3.5rem; }
+  }
+  /* the narrowest of them: the words reach the corners, so the waves wait just below */
+  @media (min-width: 33.75em) and (max-width: 48.75em) and (max-height: 600px) and (orientation: landscape) {
+    .cover { padding-bottom: 20svh; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Opening: once the drawings have painted, the card is dealt face down and turned over */
+@media (prefers-reduced-motion: no-preference) {
+  .card-inner { animation: dealt 1.15s 250ms backwards; }
+}
+@keyframes dealt {
+  from { translate: 0 90vh; rotate: 24deg; transform: rotateY(180deg); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  52% { translate: 0; rotate: 0deg; transform: rotateY(180deg); animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+}
+
+/* Scroll effects, all tied to the scrollbar. Browsers without scroll timelines show the finished page. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Section headings fill with ink from the bottom, a wave on the surface */
+    .sheet h2 {
+      margin-block: -0.1em;
+      padding-block: 0.1em;
+      --ghost: linear-gradient(rgb(0 0 0 / 0.22) 0 0);
+      -webkit-mask: var(--tide) 0 0 / 160px 900px repeat-x, var(--ghost);
+      mask: var(--tide) 0 0 / 160px 900px repeat-x, var(--ghost);
+      animation: tide linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
     }
-  .dark {
-        --background: oklch(0.147 0.004 49.3);
-        --foreground: oklch(0.986 0.002 67.8);
-        --card: oklch(0.214 0.009 43.1);
-        --card-foreground: oklch(0.986 0.002 67.8);
-        --popover: oklch(0.214 0.009 43.1);
-        --popover-foreground: oklch(0.986 0.002 67.8);
-        --primary: oklch(0.922 0.005 34.3);
-        --primary-foreground: oklch(0.214 0.009 43.1);
-        --secondary: oklch(0.268 0.011 36.5);
-        --secondary-foreground: oklch(0.986 0.002 67.8);
-        --muted: oklch(0.268 0.011 36.5);
-        --muted-foreground: oklch(0.714 0.014 41.2);
-        --accent: oklch(0.268 0.011 36.5);
-        --accent-foreground: oklch(0.986 0.002 67.8);
-        --destructive: oklch(0.704 0.191 22.216);
-        --border: oklch(1 0 0 / 10%);
-        --input: oklch(1 0 0 / 15%);
-        --ring: oklch(0.547 0.021 43.1);
-        --chart-1: oklch(0.868 0.007 39.5);
-        --chart-2: oklch(0.547 0.021 43.1);
-        --chart-3: oklch(0.438 0.017 39.3);
-        --chart-4: oklch(0.367 0.016 35.7);
-        --chart-5: oklch(0.268 0.011 36.5);
-        --sidebar: oklch(0.214 0.009 43.1);
-        --sidebar-foreground: oklch(0.986 0.002 67.8);
-        --sidebar-primary: oklch(0.488 0.243 264.376);
-        --sidebar-primary-foreground: oklch(0.986 0.002 67.8);
-        --sidebar-accent: oklch(0.268 0.011 36.5);
-        --sidebar-accent-foreground: oklch(0.986 0.002 67.8);
-        --sidebar-border: oklch(1 0 0 / 10%);
-        --sidebar-ring: oklch(0.547 0.021 43.1);
-        --context-card-border: hsla(0, 0%, 18%, 1);
-        --ds-blue-100: oklch(22.17% 0.069 259.89);
-        --ds-blue-900: oklch(71.7% 0.1648 250.79360374054167);
-        --ds-red-100: oklch(22.1% 0.0657 15.11);
-        --ds-red-900: oklch(69.96% 0.2136 22.03);
-        --ds-amber-100: oklch(22.46% 0.0538 76.04);
-        --ds-amber-900: oklch(77.21% 0.1991 64.28);
-        --ds-gray-100: hsla(0, 0%, 10%, 1);
-        --ds-gray-1000: hsla(0, 0%, 93%, 1);
-        --ds-gray-alpha-400: hsla(0, 0%, 100%, 0.14);
-        --ds-background-100: hsla(0,0%,4%, 1);
-        --ds-red-800: oklch(58.01% 0.227 25.12);
-        --ds-blue-700: oklch(57.61% 0.2321 258.23);
-        --ds-amber-800: oklch(77.21% 0.1991 64.28);
-        --ds-gray-400: hsla(0, 0%, 18%, 1);
-        --ds-gray-700: hsla(0, 0%, 56%, 1);
-        --ds-gray-1000-h: hsl(0, 0%, 80%);
-        --ds-gray-alpha-200: hsla(0, 0%, 100%, 0.09);
-        --ds-shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.145);
-        --ds-shadow-small: 0px 1px 2px rgba(0, 0, 0, 0.16);
-        --ds-shadow-border-small: var(--ds-shadow-border), 0px 1px 2px rgba(0, 0, 0, 0.16);
+    /* Wavy rules and the footer frieze are drawn from the left, the divider from the top */
+    .back-cover li::before, .back-cover::before, .back-cover::after {
+      animation: draw-across linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200%;
     }
-  .theme {
-        --font-sans: 'Noto Sans Variable', sans-serif;
-        --font-heading: 'Playfair Display Variable', serif;
-        --color-context-card-border: var(--context-card-border);
-        --animate-fade-spin: fade-spin 1.2s linear infinite;
-        --color-red-800: var(--ds-red-800);
-        --color-red-900: var(--ds-red-900);
-        --color-amber-800: var(--ds-amber-800);
-        --color-amber-850: var(--ds-amber-850);
-        --color-gray-100: var(--ds-gray-100);
-        --color-gray-400: var(--ds-gray-400);
-        --color-gray-700: var(--ds-gray-700);
-        --color-gray-1000: var(--ds-gray-1000);
-        --color-gray-1000-h: var(--ds-gray-1000-h);
-        --color-gray-alpha-200: var(--ds-gray-alpha-200);
-        --color-gray-alpha-400: var(--ds-gray-alpha-400);
-        --color-background-100: var(--ds-background-100);
-        --shadow-focus-ring: var(--ds-focus-ring);
-        --shadow-border-small: var(--ds-shadow-border-small);
+    .back-cover li::before { animation-range: entry 0% cover 12%; }
+    .back-cover::after { animation-range: entry 0% entry 100%; }
+    /* pointing at a link sets its wave moving */
+    @media (hover: hover) {
+      .back-cover li:hover::before { animation: draw-across linear both, wave-along 700ms linear infinite; animation-timeline: view(), auto; animation-range: entry 0% cover 12%, normal; }
     }
+    /* The vine is drawn down the page as it is scrolled */
+    .jobs::before { animation: draw-down linear both; animation-timeline: view(block 0% 10%); animation-range: entry-crossing 0% entry-crossing 85%; }
+
+    /* Leaving the cover: the waves part and the card is dealt away */
+    .cover-portrait, .cover-doodles div { animation: deal linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .cover-doodles .doodles-left { animation-name: ebb-left; }
+    .cover-doodles .doodles-right { animation-name: ebb-right; }
+
+    @media (min-width: 56.25em) {
+      /* Each row of projects rises together and is in place before it can be read */
+      .tile { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    }
+  }
+}
+@keyframes tide { from { -webkit-mask-position: 0 1.05em, 0 0; mask-position: 0 1.05em, 0 0; } to { -webkit-mask-position: 320px -40px, 0 0; mask-position: 320px -40px, 0 0; } }
+@keyframes draw-across { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes draw-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes deal { to { transform: translateY(-14vh) rotate(-16deg); } }
+@keyframes ebb-left { to { transform: translate(-28%, 4%); } }
+@keyframes ebb-right { to { transform: translate(28%, 4%); } }
+@keyframes settle { from { transform: translateY(4rem); } }
+@keyframes wave-along { to { -webkit-mask-position: 12px 0; mask-position: 12px 0; } }
+
+/* Changing theme: the new colours rise over the old page, a wave on the surface */
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  -webkit-mask: var(--crest) 0 0 / 160px 40px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% + 80px) no-repeat;
+  mask: var(--crest) 0 0 / 160px 40px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% + 80px) no-repeat;
+  animation: tide-over 800ms cubic-bezier(0.45, 0, 0.15, 1) both;
+}
+@keyframes tide-over {
+  from { -webkit-mask-position: 0 105lvh, 0 calc(105lvh + 39px); mask-position: 0 105lvh, 0 calc(105lvh + 39px); }
+  to { -webkit-mask-position: 320px -40px, 0 -1px; mask-position: 320px -40px, 0 -1px; }
 }
 
-@font-face {
-  font-family: "Boska";
-  src: url("./assets/fonts/Boska-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Boska";
-  src: url("./assets/fonts/Boska-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Boska";
-  src: url("./assets/fonts/Boska-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Switzer";
-  src: url("./assets/fonts/Switzer-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Switzer";
-  src: url("./assets/fonts/Switzer-Light.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Switzer";
-  src: url("./assets/fonts/Switzer-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Switzer";
-  src: url("./assets/fonts/Switzer-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Switzer";
-  src: url("./assets/fonts/Switzer-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Switzer";
-  src: url("./assets/fonts/Switzer-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-}
-
-/* Italic */
-@font-face {
-  font-family: "Switzer";
-  src: url("./assets/fonts/Switzer-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
+/* Printed or saved as a PDF: a plain sheet with everything on it, both sides of each project included */
+@media print {
+  @page { margin: 16mm; }
+  :root, :root.dark { --background: #fff; --foreground: #211a17; --heading: #5b1127; color-scheme: light; }
+  html { font-size: 11pt; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .appBar, .skip, .cover-doodles, .cover-word, .cover-portrait, .tile-turn, .tile-back svg, .jobs::before, .back-cover::before, .back-cover::after, .back-cover li::before { display: none !important; }
+  .sheet, .cover, .back-cover { display: block; min-height: 0; padding: 0 0 1.5rem; background: none; color: var(--foreground); }
+  .sheet h2 { margin: 0 0 0.9rem; padding: 0; font-size: 2.6rem; color: var(--heading); -webkit-mask: none; mask: none; break-after: avoid; }
+  .cover .cover-left { display: block; }
+  .cover .cover-left > * { width: auto; max-width: none; margin: 0; font-size: 2rem; }
+  .cover .cover-left h1 { font-size: 4.5rem; }
+  .cover .cover-right { margin: 0.75rem 0 0; padding: 0; font-size: 1.1rem; }
+  .cover .cover-right > * { max-width: none; }
+  .bento { grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin: 0; }
+  .bento .tile { display: block; grid-column: auto; color: inherit; break-inside: avoid; }
+  .tile-inner, .tile-inner.turned { display: block; transform: none; }
+  .tile-face { gap: 0.3rem; padding: 0; background: none; transform: none; backface-visibility: visible; }
+  .tile h3, .job h3 { font-size: 1.5rem; }
+  .tile .impact { margin: 0; padding: 0; color: var(--heading); font-size: 1.7rem; }
+  .tile .tile-tech { max-width: none; padding: 0; }
+  .tile-back { margin-top: 0.6rem; }
+  .tile-back dd { max-width: none; margin-bottom: 0.3rem; color: inherit; font: inherit; }
+  .jobs { display: block; margin: 0; padding: 0; }
+  .job { grid-template-columns: 1fr 1.8fr; gap: 1.5rem; margin-bottom: 1.2rem; break-inside: avoid; }
+  .job header { position: static; }
+  .job-summary { font-size: 1.05rem; }
+  .back-cover { break-inside: avoid; }
+  .back-cover a { justify-content: start; padding: 0.2rem 0; }
+  .back-cover a strong { font-size: 1.5rem; }
+  .back-cover a > span { display: none; }
+  .back-cover a::after { content: attr(href); }
 }
