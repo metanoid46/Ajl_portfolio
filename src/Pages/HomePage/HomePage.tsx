@@ -3,7 +3,7 @@ import { JackCard } from "@/components/jack-card"
 import about from "@/Pages/About/AboutContent.json"
 import data from "./HomeContent.json"
 
-const { Name, Title } = data.HomeContent
+const { Name } = data.HomeContent
 
 export default function HomePage() {
   return (
@@ -12,7 +12,6 @@ export default function HomePage() {
       <PortfolioWord />
       <div className="cover-side cover-left">
         <h1 id="home-title">{Name}</h1>
-        <p className="cover-role">{Title}</p>
       </div>
       <div className="cover-portrait">
         <JackCard name={Name} />

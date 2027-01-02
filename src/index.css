@@ -35,6 +35,7 @@
   --heading: var(--burgundy);
   --vine-tip: var(--burgundy);
   --ink: var(--heading); /* doodles always match the headings */
+  --result: var(--blue); /* measured results, and the wave under the section on screen */
   --card: var(--white);
   --card-foreground: var(--black);
   --popover: var(--white);
@@ -70,6 +71,7 @@
   --background: #1a1412;
   --foreground: #f3e8d3;
   --heading: var(--beige);
+  --result: #7f9bb0; /* the light blue of the Jack card: the accent blue is too dim on black */
   --vine-tip: #a33c57; /* the vine brightens as it climbs, so it reads on black */
   --card: #2d231f;
   --card-foreground: #f3e8d3;
@@ -131,24 +133,26 @@
     -webkit-mask: url("./assets/acanthus.svg") left center / auto 100% round;
     mask: url("./assets/acanthus.svg") left center / auto 100% round;
   }
+  .back-cover::before,
+  .back-cover::after,
+  .back-cover h2 { color: var(--beige); }
 
   .cover { min-height: calc(100svh - var(--bar)); }
   .back-cover { min-height: 62svh; }
 
-  /* Cover. Phones: the card tucks under the lettering with the drawings climbing its sides, then name and introduction side by side.
+  /* Cover. Phones: the card tucks under the lettering with the drawings climbing its sides, then name and introduction.
      Wider screens: the card stands between the name and the introduction. */
   .cover {
     /* Upright screens: the whole cover fits one screen. Lettering, name and words take what they need,
        then the card and the waves share the height that is left. */
     --word: min(100vw - 2 * var(--gutter), 56svh);
     --name: calc(var(--word) / 4.35); /* one line, exactly as wide as the lettering */
-    --text: clamp(0.875rem, min(4vw, 2.1svh), 1.7rem);
+    --text: clamp(0.875rem, min(4.5vw, 2.3svh), 1.9rem);
     --free: calc(100svh - var(--bar) - 1.75rem - 0.5 * var(--word) - var(--lines) * var(--text));
-    --lines: 8.1; /* height of the introduction, in text sizes */
+    --lines: 6; /* height of the introduction, in text sizes */
     --card: max(7.5rem, min(60vw, (var(--free) - 10.5svh) / 1.47));
     --shore: calc(var(--free) - 1.47 * var(--card));
     --wave-unit: min(0.118vw, var(--shore) / 425);
-    --wave-left: max(var(--wave-unit), min(0.095vw, 0.048svh)); /* rises into the space under the role */
     --card-top: calc(0.5rem + 0.24 * var(--word)); /* the lettering is 0.32 as tall as it is wide */
     position: relative; display: grid; grid-template: auto auto auto 1fr / auto 1fr; gap: 0 clamp(1rem, 5vw, 2.25rem); align-items: start; overflow: clip;
     padding: 0.5rem calc(50% - 0.5 * var(--word)) max(4rem, var(--shore)); color: var(--heading);
@@ -159,8 +163,7 @@
   .cover .cover-left { display: contents; }
   .cover-left > * { z-index: 1; font: 400 var(--name)/0.92 "League Gothic", "League Gothic Stand-in", sans-serif; text-transform: uppercase; }
   .cover-left h1 { grid-area: 3 / 1 / 4 / -1; white-space: nowrap; }
-  .cover-left .cover-role { grid-area: 4 / 1; width: 3.75em; margin-top: 0.42em; font-size: calc(0.42 * var(--name)); line-height: 1; }
-  .cover-right { grid-area: 4 / 2; margin-top: calc(0.19 * var(--name)); color: var(--foreground); font-size: var(--text); font-weight: 500; line-height: 1.33; text-wrap: balance; }
+  .cover-right { grid-area: 4 / 1 / 5 / -1; margin-top: calc(0.19 * var(--name)); color: var(--foreground); font-size: var(--text); font-weight: 500; line-height: 1.33; text-wrap: balance; }
   .cover-side { gap: 0.5rem; }
   .cover-right > * { max-width: 21em; }
   .cover-portrait { perspective: 75rem; }
@@ -186,7 +189,7 @@
   .cover-doodles, .cover-doodles div { position: absolute; inset: 0; color: var(--ink); pointer-events: none; }
   .cover-doodles svg { position: absolute; overflow: visible; }
   .waves-left, .waves-right { bottom: 0.5rem; width: calc(440 * var(--wave-unit)); }
-  .waves-left { left: 0; width: calc(440 * var(--wave-left)); }
+  .waves-left { left: 0; }
   .waves-right { right: 0; }
   /* simple drawings of the work itself: climbing both sides of the card on phones, around the waves on wider screens */
   .role-doodle { --doodle: min(15vw, 0.36 * var(--card), 46vw - 0.5 * var(--card) - var(--gutter)); --side: calc(25% - 0.25 * var(--card) - 0.5 * var(--doodle)); width: var(--doodle); aspect-ratio: 1; }
@@ -227,43 +230,50 @@
 
   /* Experience */
   #experience { --foot: clamp(2.5rem, 5vw, 4rem); padding-bottom: var(--foot); }
-  .jobs { --vine: clamp(2.75rem, 7.5vw, 6.5rem); position: relative; isolation: isolate; display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(1.5rem, 4vw, 3rem); padding-left: calc(var(--vine) + clamp(0.9rem, 3vw, 3rem)); }
+  .jobs { --vine: clamp(2.75rem, 7.5vw, 6.5rem); position: relative; isolation: isolate; display: grid; gap: clamp(2.75rem, 3.6vw, 4rem); margin-top: clamp(1.25rem, 2vw, 2rem); padding-left: calc(var(--vine) + clamp(0.9rem, 3vw, 3rem)); }
   /* the back cover's acanthus, turned upright: it climbs out of that page beside the jobs */
   .jobs::before { content: ""; position: absolute; top: 0; left: 0; width: var(--vine); height: calc(100% + var(--foot)); background: linear-gradient(to top, var(--primary), var(--vine-tip) 9rem); -webkit-mask: url("./assets/acanthus-vine.svg") center bottom / 100% auto repeat-y; mask: linear-gradient(transparent, #000 4rem), url("./assets/acanthus-vine.svg") center bottom / 100% auto repeat-y; mask-composite: intersect; }
-  .job { position: relative; display: grid; gap: 1.5rem; }
-  .job header p { margin-top: 0.3rem; font-size: 1.15rem; font-weight: 600; }
-  .job time { display: block; margin-bottom: 0.4rem; }
-  .job-summary { max-width: 46ch; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.45; text-wrap: pretty; }
-  .job-summary strong { color: var(--heading); font-weight: 700; white-space: nowrap; }
+  .job { position: relative; display: grid; gap: 0.9rem; }
+  .job h3 { color: var(--heading); font-size: clamp(2.5rem, 4vw, 4rem); text-wrap: balance; }
+  .job:first-child h3 { font-size: clamp(3rem, 5vw, 5.2rem); } /* the current job leads */
+  .job header p { margin-top: 0.4rem; font-size: 1.15rem; font-weight: 600; }
+  .job time { display: block; margin-bottom: 0.4rem; line-height: 1.6rem; }
+  .job-summary { max-width: 46ch; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.5; text-wrap: pretty; }
+  /* results speak in the same lettering as on the project boxes; the negative margin keeps the lines evenly spaced */
+  .job-summary strong { display: inline-block; margin-block: -0.3em; color: var(--result); font: 400 1.55em/1.1 "League Gothic", "League Gothic Stand-in", sans-serif; white-space: nowrap; }
 
   /* Back cover */
   .back-cover { overflow-x: clip; justify-content: space-between; gap: 1.75rem; padding-block: 1.5rem; background: var(--primary); color: var(--primary-foreground); }
-  .back-cover h2 { color: inherit; font-size: min(23.4vw - 0.47 * var(--gutter), 58vh); line-height: 0.8; white-space: nowrap; }
+  .back-cover h2 { font-size: min(23.4vw - 0.47 * var(--gutter), 58vh); line-height: 0.8; white-space: nowrap; }
   .back-cover > * { margin-top: 0; }
   .back-cover li { position: relative; display: flex; align-items: center; gap: clamp(0.75rem, 2vw, 1.5rem); }
   .back-cover a { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; }
   .back-cover a strong { transition: translate 300ms cubic-bezier(0.16, 1, 0.3, 1); }
   .back-cover a:hover strong { translate: 1rem; }
   .back-cover a strong { font: 400 clamp(2rem, 3.4vw, 3.2rem)/1 "League Gothic", "League Gothic Stand-in", sans-serif; }
+  .back-cover li:first-child strong { font-size: clamp(3.25rem, min(6.4vw, 11svh), 6rem); } /* a message is what the page is for */
+  .back-cover li:first-child a > span { font-size: clamp(1.0625rem, 1.7vw, 1.6rem); font-weight: 600; }
+  .back-cover a:active strong { translate: 0.5rem; transition-duration: 120ms; }
 
   /* Widths are in em, so very large text gets the single-column layouts too */
   /* upright tablets: smaller lettering and card, so the waves come into view */
   @media (min-width: 37.5em) and (max-width: 56.1875em) and (orientation: portrait) {
-    .cover { --word: min(80vw, 56svh); --lines: 7.6; }
+    .cover { --word: min(80vw, 56svh); }
   }
-  /* very narrow phones: the introduction needs two more lines */
+  /* very narrow phones: the introduction needs one more line */
   @media (max-width: 21.875em) {
-    .cover { --lines: 10.8; }
+    .cover { --lines: 7.4; }
   }
   @media (max-width: 56.1875em) and (orientation: portrait) {
     html:root { --bar: 3.75rem; }
   }
   @media (min-width: 40em) {
     .bento { grid-template-columns: 1fr 1fr; }
-    .job { grid-template-columns: 1fr 1.6fr; }
+    .job { grid-template-columns: 1fr 1.25fr; gap: 1.5rem 2rem; }
+    .job-summary { padding-top: 2rem; } /* level with the title, below the dates */
   }
   @media (min-width: 56.25em), (min-width: 33.75em) and (max-height: 600px) and (orientation: landscape) {
-    .cover { --name: min(5vw, 10vh); --wave-left: var(--wave-unit); --wave-unit: min(0.046vw, 0.087vh); --word: min(58vw, 105vh); grid-template: auto minmax(0, 1fr) / 1fr auto 1fr; gap: 0; padding: 0.5rem var(--gutter) 0; }
+    .cover { --name: min(6.9vw, 13.5vh); --wave-unit: min(0.046vw, 0.087vh); --word: min(58vw, 105vh); grid-template: auto minmax(0, 1fr) / 1fr auto 1fr; gap: 0; padding: 0.5rem var(--gutter) 0; }
     .role-doodle { top: auto; width: calc(118 * var(--wave-unit)); }
     .doodle-coffee { left: calc(20 * var(--wave-unit)); bottom: calc(291 * var(--wave-unit)); }
     .doodle-network { left: calc(462 * var(--wave-unit)); bottom: calc(20 * var(--wave-unit)); width: calc(170 * var(--wave-unit)); }
@@ -272,7 +282,6 @@
     .cover .cover-side { display: grid; align-self: start; gap: min(1vw, 1.8vh); margin-top: 2.5vh; }
     .cover-left { grid-area: 2 / 1; text-align: right; text-wrap: balance; }
     .cover .cover-left > * { grid-area: auto; width: auto; justify-self: end; max-width: 3.9em; margin: 0; white-space: normal; }
-    .cover .cover-left .cover-role { max-width: 5em; font-size: calc(0.685 * var(--name)); line-height: 0.92; }
     .cover-right { grid-area: 2 / 3; padding-top: 0.3em; font-size: clamp(max(15.2px, min(0.95rem, 1.45vw)), min(1.45vw, 2.6vh), 2rem); }
     .cover-right > * { max-width: 13em; }
     .cover-right > :last-child { max-width: 10.6em; } /* clear of the waves */
@@ -291,7 +300,7 @@
   @media (min-width: 33.75em) and (max-height: 600px) and (orientation: landscape) {
     html:root { --bar: 3.25rem; }
     h2 { font-size: min(4.5rem, 22svh); }
-    .cover { --name: clamp(1.9rem, 11svh, 4rem); --wave-unit: 0.07svh; --word: 82svh; padding-block: 0; }
+    .cover { --name: clamp(2.4rem, 15svh, 5.5rem); --wave-unit: 0.07svh; --word: 82svh; padding-block: 0; }
     .cover .cover-portrait { height: 60svh; margin: -9svh clamp(0.9rem, 2.5vw, 1.75rem) 0.75rem; }
     .cover .cover-side { gap: 0.35rem; margin-top: 1svh; }
     .cover-right { padding-top: 0.15em; font-size: clamp(0.85rem, 3.9svh, 1.3rem); line-height: 1.3; }
@@ -390,6 +399,16 @@
     /* The vine is drawn down the page as it is scrolled */
     .jobs::before { animation: draw-down linear both; animation-timeline: view(block 0% 10%); animation-range: entry-crossing 0% entry-crossing 85%; }
 
+    /* As the vine reaches a job, its results fill with the same ink as the headings */
+    .job-summary strong {
+      --ghost: linear-gradient(rgb(0 0 0 / 0.3) 0 0);
+      -webkit-mask: var(--tide) 0 0 / 80px 450px repeat-x, var(--ghost);
+      mask: var(--tide) 0 0 / 80px 450px repeat-x, var(--ghost);
+      animation: ink-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 10%; /* full by the time the menu link lands here */
+    }
+
     /* Leaving the cover: the waves part and the card is dealt away */
     .cover-portrait, .cover-doodles div { animation: deal linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
     .cover-doodles .doodles-left { animation-name: ebb-left; }
@@ -402,6 +421,7 @@
   }
 }
 @keyframes tide { from { -webkit-mask-position: 0 1.05em, 0 0; mask-position: 0 1.05em, 0 0; } to { -webkit-mask-position: 320px -40px, 0 0; mask-position: 320px -40px, 0 0; } }
+@keyframes ink-up { from { -webkit-mask-position: 0 1.2em, 0 0; mask-position: 0 1.2em, 0 0; } to { -webkit-mask-position: 160px -20px, 0 0; mask-position: 160px -20px, 0 0; } }
 @keyframes draw-across { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes draw-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes deal { to { transform: translateY(-14vh) rotate(-16deg); } }
@@ -442,7 +462,7 @@
   .bento .tile { display: block; grid-column: auto; color: inherit; break-inside: avoid; }
   .tile-inner, .tile-inner.turned { display: block; transform: none; }
   .tile-face { gap: 0.3rem; padding: 0; background: none; transform: none; backface-visibility: visible; }
-  .tile h3, .job h3 { font-size: 1.5rem; }
+  .tile h3 { font-size: 1.5rem; }
   .tile .impact { margin: 0; padding: 0; color: var(--heading); font-size: 1.7rem; }
   .tile .tile-tech { max-width: none; padding: 0; }
   .tile-back { margin-top: 0.6rem; }
@@ -450,10 +470,12 @@
   .jobs { display: block; margin: 0; padding: 0; }
   .job { grid-template-columns: 1fr 1.8fr; gap: 1.5rem; margin-bottom: 1.2rem; break-inside: avoid; }
   .job header { position: static; }
-  .job-summary { font-size: 1.05rem; }
+  .job h3, .job:first-child h3 { color: inherit; font-size: 1.5rem; }
+  .job-summary { padding: 0; font-size: 1.05rem; }
+  .job-summary strong { color: var(--heading); font: inherit; font-weight: 700; -webkit-mask: none; mask: none; }
   .back-cover { break-inside: avoid; }
   .back-cover a { justify-content: start; padding: 0.2rem 0; }
-  .back-cover a strong { font-size: 1.5rem; }
+  .back-cover a strong, .back-cover li:first-child strong { font-size: 1.5rem; }
   .back-cover a > span { display: none; }
   .back-cover a::after { content: attr(href); }
 }
